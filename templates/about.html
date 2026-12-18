@@ -1,0 +1,256 @@
+﻿{% extends "base.html" %}
+
+{% block title %}About Us | Prime Estates{% endblock %}
+
+{% block content %}
+
+<style>
+.about-hero {
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px;
+    color: white;
+    background: linear-gradient(rgba(8,35,28,.78), rgba(8,35,28,.78)),
+                url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85") center/cover;
+}
+.about-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 6vw, 64px);
+    margin-bottom: 18px;
+}
+.about-hero p {
+    max-width: 700px;
+    margin: auto;
+    font-size: 17px;
+    line-height: 1.8;
+}
+.about-section {
+    padding: 85px 7%;
+}
+.about-container {
+    max-width: 1200px;
+    margin: auto;
+}
+.about-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+}
+.about-intro img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+.about-section h2 {
+    color: #123d32;
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+.about-section p {
+    color: #626b66;
+    line-height: 1.9;
+}
+.about-label {
+    color: #b58b45;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+.about-values {
+    background: #f5f6f2;
+    text-align: center;
+}
+.about-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 40px;
+}
+.about-card {
+    background: white;
+    padding: 35px 28px;
+    border-radius: 12px;
+    box-shadow: 0 8px 28px rgba(0,0,0,.05);
+}
+.about-card h3 {
+    color: #123d32;
+    margin-bottom: 15px;
+    font-family: 'Playfair Display', serif;
+}
+.about-card .symbol {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+.about-why {
+    background: #123d32;
+    color: white;
+    text-align: center;
+}
+.about-why h2 {
+    color: white;
+}
+.about-why p {
+    color: #d5dfda;
+}
+.about-cta {
+    text-align: center;
+    padding: 75px 20px;
+}
+.about-cta h2 {
+    font-family: 'Playfair Display', serif;
+    color: #123d32;
+    font-size: 34px;
+}
+.about-button {
+    display: inline-block;
+    margin-top: 20px;
+    background: #b58b45;
+    color: white;
+    padding: 14px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 700;
+}
+.about-button:hover {
+    background: #967039;
+    color: white;
+}
+@media(max-width: 768px) {
+    .about-intro, .about-cards {
+        grid-template-columns: 1fr;
+    }
+    .about-section {
+        padding: 60px 6%;
+    }
+    .about-intro img {
+        height: 300px;
+    }
+}
+</style>
+
+<section class="about-hero">
+    <div>
+        <span class="about-label">Welcome to Prime Estates</span>
+        <h1>Where Your Property Dreams Begin</h1>
+        <p>
+            We help people discover exceptional properties and make confident
+            real estate decisions through professional service, transparency
+            and a commitment to excellence.
+        </p>
+    </div>
+</section>
+
+<section class="about-section">
+    <div class="about-container about-intro">
+        <div>
+            <span class="about-label">Who We Are</span>
+            <h2>Your Trusted Real Estate Partner</h2>
+            <p>
+                Prime Estates is a property platform dedicated to connecting
+                buyers, tenants and property owners with opportunities that
+                match their needs and aspirations.
+            </p>
+            <p>
+                We believe finding the right property should be an exciting,
+                straightforward and rewarding experience. Our platform makes
+                it easier to explore available properties, compare options
+                and get in touch with our team.
+            </p>
+            <p>
+                Whether you are searching for a family home, an apartment,
+                a rental property or an investment opportunity, we are here
+                to help you take the next step.
+            </p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85"
+             alt="Modern luxury property">
+    </div>
+</section>
+
+<section class="about-section about-values">
+    <div class="about-container">
+        <span class="about-label">What Drives Us</span>
+        <h2>Our Mission, Vision and Values</h2>
+
+        <div class="about-cards">
+            <div class="about-card">
+                
+                <h3>Our Mission</h3>
+                <p>
+                    To simplify property discovery by providing accessible
+                    information, dependable service and a smooth experience
+                    for every client.
+                </p>
+            </div>
+
+            <div class="about-card">
+                
+                <h3>Our Vision</h3>
+                <p>
+                    To become a trusted destination for property discovery
+                    and real estate opportunities.
+                </p>
+            </div>
+
+            <div class="about-card">
+                
+                <h3>Our Values</h3>
+                <p>
+                    We value integrity, transparency, professionalism,
+                    customer satisfaction and long-term relationships.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="about-section about-why">
+    <div class="about-container">
+        <span class="about-label">The Prime Estates Difference</span>
+        <h2>Why Choose Prime Estates?</h2>
+
+        <div class="about-cards">
+            <div class="about-card">
+                <h3>Carefully Presented Listings</h3>
+                <p>
+                    Explore property details, photographs, prices and features
+                    to help you make informed decisions.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <h3>Customer Focus</h3>
+                <p>
+                    We put your property needs first and make it easy to
+                    contact us about listings that interest you.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <h3>Simple Experience</h3>
+                <p>
+                    Browse properties, discover opportunities and send
+                    enquiries through one convenient platform.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="about-cta">
+    <h2>Ready to Find Your Next Property?</h2>
+    <p>Explore our listings and discover a place that feels right.</p>
+    <a href="{{ url_for('properties') }}" class="about-button">
+        Explore Properties
+    </a>
+</section>
+
+{% endblock %}
+

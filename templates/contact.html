@@ -1,0 +1,196 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Contact Us | Prime Estates{% endblock %}
+
+{% block content %}
+
+<style>
+.contact-hero {
+    padding: 85px 20px;
+    text-align: center;
+    color: white;
+    background: linear-gradient(rgba(8,35,28,.82), rgba(8,35,28,.82)),
+    url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85") center/cover;
+}
+.contact-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 6vw, 58px);
+}
+.contact-hero p {
+    line-height: 1.8;
+}
+.contact-section {
+    padding: 80px 7%;
+    background: #f7f8f5;
+}
+.contact-container {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    gap: 45px;
+}
+.contact-info, .contact-form {
+    background: white;
+    padding: 38px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.05);
+}
+.contact-info h2, .contact-form h2 {
+    font-family: 'Playfair Display', serif;
+    color: #123d32;
+    margin-bottom: 20px;
+}
+.contact-info p {
+    color: #626b66;
+    line-height: 1.8;
+}
+.contact-detail {
+    padding: 17px 0;
+    border-bottom: 1px solid #edf0ec;
+}
+.contact-detail strong {
+    display: block;
+    color: #123d32;
+    margin-bottom: 6px;
+}
+.contact-form label {
+    display: block;
+    margin: 15px 0 7px;
+    color: #123d32;
+    font-weight: 600;
+}
+.contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce2dc;
+    border-radius: 6px;
+    font: inherit;
+    box-sizing: border-box;
+}
+.contact-form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+.contact-form input:focus, .contact-form textarea:focus {
+    outline: none;
+    border-color: #b58b45;
+}
+.contact-submit {
+    margin-top: 22px;
+    border: none;
+    background: #b58b45;
+    color: white;
+    padding: 14px 30px;
+    border-radius: 5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.contact-submit:hover {
+    background: #967039;
+}
+.contact-flash {
+    padding: 13px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+}
+.contact-flash.success {
+    background: #e5f5e9;
+    color: #176333;
+}
+.contact-flash.error {
+    background: #fdeaea;
+    color: #a12626;
+}
+@media(max-width: 768px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+    .contact-section {
+        padding: 55px 5%;
+    }
+    .contact-info, .contact-form {
+        padding: 25px;
+    }
+}
+</style>
+
+<section class="contact-hero">
+    <h1>Get in Touch</h1>
+    <p>
+        Have a question about a property or need assistance?
+        We would love to hear from you.
+    </p>
+</section>
+
+<section class="contact-section">
+    <div class="contact-container">
+
+        <div class="contact-info">
+            <h2>Let's Talk About Property</h2>
+            <p>
+                Whether you are buying, renting, selling or exploring
+                investment opportunities, send us a message and our
+                team will be happy to assist.
+            </p>
+
+            <div class="contact-detail">
+                <strong>Our Commitment</strong>
+                <p>Professional service and clear communication.</p>
+            </div>
+
+            <div class="contact-detail">
+                <strong>Property Enquiries</strong>
+                <p>Ask us about any property listed on Prime Estates.</p>
+            </div>
+
+            <div class="contact-detail">
+                <strong>General Support</strong>
+                <p>Send us your questions, feedback or suggestions.</p>
+            </div>
+        </div>
+
+        <div class="contact-form">
+            <h2>Send Us a Message</h2>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="contact-flash {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('contact') }}">
+
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name"
+                       maxlength="120" required>
+
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email"
+                       maxlength="150" required>
+
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone"
+                       maxlength="30">
+
+                <label for="subject">Subject *</label>
+                <input type="text" id="subject" name="subject"
+                       maxlength="150" required>
+
+                <label for="message">Your Message *</label>
+                <textarea id="message" name="message"
+                          maxlength="5000" required></textarea>
+
+                <button type="submit" class="contact-submit">
+                    Send Message
+                </button>
+
+            </form>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

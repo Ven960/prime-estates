@@ -1,0 +1,240 @@
+﻿{% extends "base.html" %}
+
+{% block title %}{{ property.title }} | Prime Estates{% endblock %}
+
+{% block content %}
+<style>
+
+.inquiry-section {
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 12px;
+    margin-top: 30px;
+}
+
+.inquiry-section h2 {
+    color: #17251f;
+    margin-bottom: 12px;
+}
+
+.inquiry-section p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.inquiry-section label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: bold;
+}
+
+.inquiry-section input,
+.inquiry-section textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.inquiry-section button {
+    background: #17251f;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 6px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+.inquiry-section button:hover {
+    background: #a47b34;
+}
+
+.inquiry-message {
+    background: #edf5ed;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+.detail-section {
+    background: #f7f6f2;
+    padding: 55px 7%;
+    min-height: 75vh;
+}
+.detail-container {
+    max-width: 1100px;
+    margin: auto;
+}
+.back-link {
+    display: inline-block;
+    color: #96712f;
+    text-decoration: none;
+    margin-bottom: 25px;
+}
+.detail-image {
+    width: 100%;
+    max-height: 520px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+.detail-content {
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+.detail-content h1 {
+    font-family: 'Playfair Display', serif;
+    color: #17251f;
+    font-size: 36px;
+}
+.detail-price {
+    color: #a47b34;
+    font-size: 28px;
+    font-weight: 700;
+}
+.detail-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 20px 0;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+}
+.detail-description {
+    color: #666;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+.contact-button {
+    display: inline-block;
+    background: #17251f;
+    color: white;
+    text-decoration: none;
+    padding: 14px 25px;
+    border-radius: 6px;
+    margin-top: 20px;
+}
+@media(max-width: 600px) {
+    .detail-content { padding: 22px; }
+    .detail-content h1 { font-size: 28px; }
+}
+
+.property-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 14px;
+    margin: 22px 0 30px;
+}
+
+.property-gallery a {
+    display: block;
+    overflow: hidden;
+    border-radius: 12px;
+    height: 130px;
+}
+
+.property-gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.property-gallery a:hover img {
+    transform: scale(1.07);
+}
+
+.gallery-heading {
+    margin-top: 25px;
+    color: #17251f;
+}
+</style>
+
+<section class="detail-section">
+    <div class="detail-container">
+        <a href="{{ url_for('properties') }}" class="back-link">
+            &larr; Back to Properties
+        </a>
+
+        <img class="detail-image" src="{{ property.image_url }}"
+             alt="{{ property.title }}">
+
+                {% if property.gallery_images %}
+        <h2 class="gallery-heading">Property Photo Gallery</h2>
+
+        <div class="property-gallery">
+            {% for gallery_image in property.gallery_images %}
+            <a href="{{ gallery_image.image_url }}" target="_blank" rel="noopener noreferrer">
+                <img src="{{ gallery_image.image_url }}"
+                     alt="{{ property.title }} - Property Photo {{ loop.index }}"
+                     loading="lazy">
+            </a>
+            {% endfor %}
+        </div>
+        {% endif %}
+<div class="detail-content">
+            <span>{{ property.purpose }} · {{ property.property_type }}</span>
+
+            <h1>{{ property.title }}</h1>
+
+            <p>&#128205; {{ property.location }}, {{ property.state }}</p>
+
+            <p class="detail-price">
+                KSh {{ "{:,.0f}".format(property.price) }}
+                {% if property.purpose == 'Rent' %}<small>/ month</small>{% endif %}
+            </p>
+
+            <div class="detail-features">
+                <span><strong>{{ property.bedrooms }}</strong> Bedrooms</span>
+                <span><strong>{{ property.bathrooms }}</strong> Bathrooms</span>
+                <span><strong>{{ "{:,}".format(property.sqft or 0) }}</strong> Sq Ft</span>
+                <span><strong>{{ property.property_type }}</strong></span>
+            </div>
+
+            <h2>About This Property</h2>
+            <p class="detail-description">{{ property.description }}</p>
+
+
+            <div class="inquiry-section" id="inquiry">
+                <h2>Interested in This Property?</h2>
+                <p>Complete the form below and our team will contact you.</p>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% for category, message in messages %}
+                        <p class="inquiry-message">{{ message }}</p>
+                    {% endfor %}
+                {% endwith %}
+
+                <form method="POST"
+                      action="{{ url_for('submit_inquiry', property_id=property.id) }}">
+
+                    <label>Full Name</label>
+                    <input type="text" name="name" required maxlength="120"
+                           placeholder="Enter your full name">
+
+                    <label>Email Address</label>
+                    <input type="email" name="email" required maxlength="120"
+                           placeholder="Enter your email">
+
+                    <label>Phone Number</label>
+                    <input type="tel" name="phone" required maxlength="30"
+                           placeholder="Enter your phone number">
+
+                    <label>Your Message</label>
+                    <textarea name="message" required rows="5"
+                              placeholder="I am interested in this property..."></textarea>
+
+                    <button type="submit">Send Enquiry</button>
+                </form>
+            </div>
+            <a href="{{ url_for('contact') }}" class="contact-button">
+                Enquire About This Property
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+

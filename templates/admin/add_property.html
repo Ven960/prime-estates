@@ -1,0 +1,255 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Property | Prime Estates</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #243044;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+        }
+
+        h1 {
+            color: #142d4e;
+            margin-top: 0;
+        }
+
+        .subtitle {
+            color: #718096;
+            margin-bottom: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5dce5;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .actions {
+            margin-top: 25px;
+            display: flex;
+            gap: 12px;
+        }
+
+        button, .back {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button {
+            background: #c59d5f;
+            color: white;
+        }
+
+        .back {
+            background: #e8edf3;
+            color: #243044;
+        }
+
+        button:hover {
+            background: #a98045;
+        }
+
+        @media(max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Add New Property</h1>
+    <p class="subtitle">Enter the details of the property you want to list.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <div class="form-grid">
+
+            <div class="form-group full">
+                <label>Property Title</label>
+                <input type="text" name="title" placeholder="e.g. Modern Luxury Villa" required>
+            </div>
+
+            <div class="form-group">
+                <label>City / Location</label>
+                <input type="text" name="location" placeholder="e.g. Beverly Hills" required>
+            </div>
+
+            <div class="form-group">
+                <label>State</label>
+                <input type="text" name="state" placeholder="e.g. California" required>
+            </div>
+
+            <div class="form-group">
+                <label>Property Type</label>
+                <select name="property_type" required>
+                    <option value="">Select type</option>
+                    <option value="House">House</option>
+                    <option value="Apartment">Apartment</option>
+                    <option value="Villa">Villa</option>
+                    <option value="Mansion">Mansion</option>
+                    <option value="Penthouse">Penthouse</option>
+                    <option value="Land">Land</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Purpose</label>
+                <select name="purpose" required>
+                    <option value="">Select purpose</option>
+                    <option value="Buy">For Sale</option>
+                    <option value="Rent">For Rent</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Price ($)</label>
+                <input type="number" name="price" min="1" step="0.01" required>
+            </div>
+
+            <div class="form-group">
+                <label>Bedrooms</label>
+                <input type="number" name="bedrooms" min="0" value="0" required>
+            </div>
+
+            <div class="form-group">
+                <label>Bathrooms</label>
+                <input type="number" name="bathrooms" min="0" value="0" required>
+            </div>
+
+            <div class="form-group">
+                <label>Area (sqft)</label>
+                <input type="number" name="sqft" min="0" value="0" required>
+            </div>
+
+            <div class="form-group full">
+                <label>Property Image URL</label>
+                <input type="url" name="image_url" placeholder="https://example.com/property.jpg">
+            </div>
+
+            <div class="form-group full">
+                <label>Or Upload Property Image (JPG, PNG, WEBP - Max 5 MB)</label>
+                <input type="file" name="image_file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" id="addImageFile">
+                <img id="addImagePreview" alt="Selected image preview" style="display:none; width:100%; max-width:350px; height:220px; object-fit:cover; margin-top:12px; border-radius:12px;">
+            </div>
+<div class="form-group full">
+    <label>Additional Property Photos (Up to 8 images, maximum 5 MB each)</label>
+    <input type="file" name="gallery_images" id="galleryImages"
+           accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+           multiple>
+    <div id="galleryPreview" style="display:flex; flex-wrap:wrap; gap:12px; margin-top:15px;"></div>
+    <small>Select multiple photos to create a property gallery.</small>
+</div>
+
+            <div class="form-group full">
+                <label>Property Description</label>
+                <textarea name="description" placeholder="Describe the property..." required></textarea>
+            </div>
+
+        </div>
+
+        <div class="actions">
+            <button type="submit">Add Property</button>
+            <a href="{{ url_for('admin_dashboard') }}" class="back">Cancel</a>
+        </div>
+
+    </form>
+
+</div>
+
+
+<script>
+document.getElementById("addImageFile").addEventListener("change", function () {
+    const preview = document.getElementById("addImagePreview");
+    if (this.files && this.files[0]) {
+        preview.src = URL.createObjectURL(this.files[0]);
+        preview.style.display = "block";
+    } else {
+        preview.style.display = "none";
+        preview.removeAttribute("src");
+    }
+});
+document.getElementById("galleryImages").addEventListener("change", function () {
+    const preview = document.getElementById("galleryPreview");
+    preview.innerHTML = "";
+
+    const files = Array.from(this.files);
+
+    if (files.length > 8) {
+        alert("Please select a maximum of 8 gallery images.");
+        this.value = "";
+        return;
+    }
+
+    files.forEach(function (file) {
+        const image = document.createElement("img");
+        image.src = URL.createObjectURL(file);
+        image.alt = "Gallery image preview";
+        image.style.width = "130px";
+        image.style.height = "100px";
+        image.style.objectFit = "cover";
+        image.style.borderRadius = "10px";
+        preview.appendChild(image);
+    });
+});
+</script>
+
+</body>
+</html>

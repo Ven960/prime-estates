@@ -1,0 +1,229 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Edit Property | Prime Estates{% endblock %}
+
+{% block content %}
+
+<section class="container" style="max-width: 950px; margin: 50px auto; padding: 25px;">
+
+    <div style="margin-bottom: 30px;">
+        <h1>Edit Property</h1>
+        <p>Update the property information below.</p>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <div style="margin-bottom: 20px;">
+            <label>Property Title</label>
+            <input
+                type="text"
+                name="title"
+                value="{{ property.title }}"
+                required
+                class="form-control"
+            >
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
+
+            <div>
+                <label>Location / City</label>
+                <input
+                    type="text"
+                    name="location"
+                    value="{{ property.location }}"
+                    required
+                    class="form-control"
+                >
+            </div>
+
+            <div>
+                <label>State</label>
+                <input
+                    type="text"
+                    name="state"
+                    value="{{ property.state }}"
+                    required
+                    class="form-control"
+                >
+            </div>
+
+            <div>
+                <label>Property Type</label>
+                <select name="property_type" required class="form-control">
+                    <option value="House" {% if property.property_type == "House" %}selected{% endif %}>House</option>
+                    <option value="Apartment" {% if property.property_type == "Apartment" %}selected{% endif %}>Apartment</option>
+                    <option value="Villa" {% if property.property_type == "Villa" %}selected{% endif %}>Villa</option>
+                    <option value="Land" {% if property.property_type == "Land" %}selected{% endif %}>Land</option>
+                    <option value="Commercial" {% if property.property_type == "Commercial" %}selected{% endif %}>Commercial</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Purpose</label>
+                <select name="purpose" required class="form-control">
+                    <option value="Buy" {% if property.purpose == "Buy" %}selected{% endif %}>For Sale</option>
+                    <option value="Rent" {% if property.purpose == "Rent" %}selected{% endif %}>For Rent</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Price ($)</label>
+                <input
+                    type="number"
+                    name="price"
+                    value="{{ property.price }}"
+                    min="1"
+                    step="0.01"
+                    required
+                    class="form-control"
+                >
+            </div>
+
+            <div>
+                <label>Bedrooms</label>
+                <input
+                    type="number"
+                    name="bedrooms"
+                    value="{{ property.bedrooms }}"
+                    min="0"
+                    required
+                    class="form-control"
+                >
+            </div>
+
+            <div>
+                <label>Bathrooms</label>
+                <input
+                    type="number"
+                    name="bathrooms"
+                    value="{{ property.bathrooms }}"
+                    min="0"
+                    required
+                    class="form-control"
+                >
+            </div>
+
+            <div>
+                <label>Area (Square Feet)</label>
+                <input
+                    type="number"
+                    name="sqft"
+                    value="{{ property.sqft }}"
+                    min="0"
+                    required
+                    class="form-control"
+                >
+            </div>
+
+        </div>
+
+        <div style="margin-top: 20px;">
+            <label>Property Image URL</label>
+            <input
+                type="url"
+                name="image_url"
+                value="{{ property.image_url }}"
+                class="form-control"
+                placeholder="https://example.com/property-image.jpg"
+            >
+        </div>
+
+        <div style="margin-top: 20px;">
+            <label>Upload a Replacement Image (JPG, PNG, WEBP - Max 5 MB)</label>
+            <input type="file" name="image_file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" id="editImageFile">
+            <img id="editImagePreview" alt="Selected image preview" style="display:none; width:100%; max-width:350px; height:220px; object-fit:cover; margin-top:12px; border-radius:12px;">
+<div style="margin-top:25px;">
+    <label>Upload Additional Property Photos (Up to 8 images, maximum 5 MB each)</label>
+    <input type="file" name="gallery_images" id="editGalleryImages"
+           accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+           multiple>
+    <div id="editGalleryPreview" style="display:flex; flex-wrap:wrap; gap:12px; margin-top:15px;"></div>
+    <small>Select multiple photos to add to this property's gallery. Existing photos will be preserved.</small>
+</div>
+            <p style="font-size:13px;">Leave this empty to keep the current image.</p>
+        </div>
+
+        {% if property.image_url %}
+        <div style="margin-top: 15px;">
+            <p>Current Property Image:</p>
+            <img
+                src="{{ property.image_url }}"
+                alt="Property image"
+                style="width: 100%; max-width: 350px; height: 220px; object-fit: cover; border-radius: 12px;"
+            >
+        </div>
+        {% endif %}
+
+        <div style="margin-top: 20px;">
+            <label>Property Description</label>
+            <textarea
+                name="description"
+                rows="6"
+                required
+                class="form-control"
+            >{{ property.description }}</textarea>
+        </div>
+
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px;">
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+                style="padding: 12px 25px;"
+            >
+                Save Changes
+            </button>
+
+            <a
+                href="{{ url_for('admin_dashboard') }}"
+                class="btn btn-secondary"
+                style="padding: 12px 25px;"
+            >
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</section>
+
+
+<script>
+document.getElementById("editImageFile").addEventListener("change", function () {
+    const preview = document.getElementById("editImagePreview");
+    if (this.files && this.files[0]) {
+        preview.src = URL.createObjectURL(this.files[0]);
+        preview.style.display = "block";
+    } else {
+        preview.style.display = "none";
+        preview.removeAttribute("src");
+    }
+});
+document.getElementById("editGalleryImages").addEventListener("change", function () {
+    const preview = document.getElementById("editGalleryPreview");
+    preview.innerHTML = "";
+
+    const files = Array.from(this.files);
+
+    if (files.length > 8) {
+        alert("Please select a maximum of 8 gallery images.");
+        this.value = "";
+        return;
+    }
+
+    files.forEach(function (file) {
+        const image = document.createElement("img");
+        image.src = URL.createObjectURL(file);
+        image.alt = "Gallery image preview";
+        image.style.width = "130px";
+        image.style.height = "100px";
+        image.style.objectFit = "cover";
+        image.style.borderRadius = "10px";
+        preview.appendChild(image);
+    });
+});
+</script>
+
+{% endblock %}

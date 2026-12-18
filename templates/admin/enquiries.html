@@ -1,0 +1,244 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Estates | Customer Enquiries</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fa;
+            color: #172033;
+        }
+
+        .sidebar {
+            position: fixed;
+            width: 250px;
+            height: 100vh;
+            background: #101d35;
+            padding: 30px 20px;
+        }
+
+        .brand {
+            color: #d9b56d;
+            font-size: 23px;
+            font-weight: bold;
+            margin-bottom: 45px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 15px;
+            margin-bottom: 10px;
+            color: #d5dbea;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #d9b56d;
+            color: #101d35;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 35px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #69758a;
+            margin-bottom: 25px;
+        }
+
+        .message {
+            padding: 13px;
+            background: #e5f3e7;
+            border-radius: 7px;
+            margin-bottom: 18px;
+        }
+
+        .table-container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 15px 12px;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+        }
+
+        th {
+            background: #f7f6f2;
+            color: #17251f;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .new { color: #b7791f; }
+        .contacted { color: #2563a6; }
+        .closed { color: #27804a; }
+
+        select {
+            padding: 9px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #17251f;
+            color: white;
+            border: none;
+            padding: 10px 13px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 7px;
+        }
+
+        button:hover {
+            background: #a47b34;
+        }
+
+        .empty {
+            padding: 30px;
+            text-align: center;
+            color: #69758a;
+        }
+
+        @media(max-width: 700px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">PRIME ESTATES</div>
+
+        <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('admin_enquiries') }}" class="active">Customer Enquiries</a>
+        <a href="{{ url_for('properties') }}">View Properties</a>
+        <a href="{{ url_for('add_property') }}">Add Property</a>
+        <a href="{{ url_for('admin_logout') }}">Logout</a>
+    </aside>
+
+    <main class="main">
+
+        <h1>Customer Enquiries</h1>
+        <p class="subtitle">Manage customer interest in your properties.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="table-container">
+
+            {% if inquiries %}
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Property</th>
+                        <th>Message</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Update</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for inquiry in inquiries %}
+                    <tr>
+                        <td>
+                            <strong>{{ inquiry.name }}</strong><br>
+                            {{ inquiry.email }}<br>
+                            {{ inquiry.phone }}
+                        </td>
+
+                        <td>
+                            {% if inquiry.property %}
+                                {{ inquiry.property.title }}
+                            {% else %}
+                                Property unavailable
+                            {% endif %}
+                        </td>
+
+                        <td>{{ inquiry.message }}</td>
+
+                        <td>
+                            {{ inquiry.created_at.strftime('%d %b %Y, %H:%M') if inquiry.created_at else 'N/A' }}
+                        </td>
+
+                        <td class="status {{ inquiry.status|lower }}">
+                            {{ inquiry.status }}
+                        </td>
+
+                        <td>
+                            <form method="POST"
+                                  action="{{ url_for('update_enquiry', inquiry_id=inquiry.id) }}">
+
+                                <select name="status" required>
+                                    <option value="New" {% if inquiry.status == 'New' %}selected{% endif %}>New</option>
+                                    <option value="Contacted" {% if inquiry.status == 'Contacted' %}selected{% endif %}>Contacted</option>
+                                    <option value="Closed" {% if inquiry.status == 'Closed' %}selected{% endif %}>Closed</option>
+                                </select>
+
+                                <button type="submit">Update</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            {% else %}
+
+                <div class="empty">
+                    <h2>No enquiries yet</h2>
+                    <p>Customer enquiries will appear here when submitted.</p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+</body>
+</html>

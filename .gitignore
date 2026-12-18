@@ -1,0 +1,30 @@
+venv/
+__pycache__/
+*.pyc
+
+.env
+
+instance/
+*.db
+
+.vscode/
+# Backup files
+*.backup
+*.bak
+
+# Development backups
+*.backup*
+*.bak
+main_before_*.py
+main_backup*.py
+
+# Temporary development scripts
+add_property_before_upload.html
+edit_property_before_upload.html
+apply_upload_patch.py
+fix_edit_template.py
+create_admin.py
+create_admin_backup.py
+
+# Claude local configuration
+.claude/

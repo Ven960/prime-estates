@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}{{ property.title }} | Prime Estates{% endblock %}
+
+{% block content %}
+
+<section class="detail-section">
+
+    <a href="/properties" class="back-link">← Back to Properties</a>
+
+    <div class="detail-image"
+         style="background-image: url('{{ property.image_url }}')">
+
+        <span class="property-badge">
+            FOR {{ property.purpose|upper }}
+        </span>
+
+    </div>
+
+    <div class="detail-content">
+
+        <div class="detail-main">
+
+            <p class="property-location">
+                {{ property.location|upper }}, {{ property.state|upper }}
+            </p>
+
+            <h1>{{ property.title }}</h1>
+
+            <h2 class="detail-price">
+                ${{ "{:,.0f}".format(property.price) }}
+                {% if property.purpose == "Rent" %}/ Month{% endif %}
+            </h2>
+
+            <div class="detail-stats">
+                <div><strong>{{ property.bedrooms }}</strong><span>Bedrooms</span></div>
+                <div><strong>{{ property.bathrooms }}</strong><span>Bathrooms</span></div>
+                <div><strong>{{ "{:,}".format(property.sqft) }}</strong><span>Square Feet</span></div>
+            </div>
+
+            <h3>Property Description</h3>
+
+            <p class="detail-description">
+                {{ property.description }}
+            </p>
+
+        </div>
+
+        <aside class="contact-agent">
+
+            <p class="section-label">PRIME ESTATES</p>
+
+            <h3>Interested in this property?</h3>
+
+            <p>Speak with our team to arrange a viewing or request more information.</p>
+
+            <a href="/contact?property={{ property.id }}" class="btn-primary">
+                Request a Viewing
+            </a>
+
+        </aside>
+
+    </div>
+
+</section>
+
+{% endblock %}

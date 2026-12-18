@@ -1,0 +1,270 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Estates | Contact Messages</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fa;
+            color: #172033;
+        }
+
+        .sidebar {
+            position: fixed;
+            width: 250px;
+            height: 100vh;
+            background: #101d35;
+            padding: 30px 20px;
+        }
+
+        .brand {
+            color: #d9b56d;
+            font-size: 23px;
+            font-weight: bold;
+            margin-bottom: 45px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 15px;
+            margin-bottom: 10px;
+            color: #d5dbea;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #d9b56d;
+            color: #101d35;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 35px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #69758a;
+            margin-bottom: 25px;
+        }
+
+        .message {
+            padding: 13px;
+            background: #e5f3e7;
+            border-radius: 7px;
+            margin-bottom: 18px;
+        }
+
+        .table-container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1050px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 15px 12px;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+        }
+
+        th {
+            background: #f7f6f2;
+            color: #17251f;
+        }
+
+        .customer {
+            line-height: 1.7;
+        }
+
+        .subject {
+            font-weight: bold;
+            color: #17251f;
+            margin-bottom: 7px;
+        }
+
+        .message-content {
+            max-width: 300px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            line-height: 1.6;
+            color: #596477;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .new { color: #b7791f; }
+        .read { color: #2563a6; }
+        .replied { color: #18794e; }
+        .closed { color: #69758a; }
+
+        select {
+            padding: 9px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #17251f;
+            color: white;
+            border: none;
+            padding: 10px 13px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 7px;
+        }
+
+        button:hover {
+            background: #a47b34;
+        }
+
+        .empty {
+            padding: 35px;
+            text-align: center;
+            color: #69758a;
+        }
+
+        @media(max-width: 700px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">PRIME ESTATES</div>
+
+        <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('admin_enquiries') }}">Customer Enquiries</a>
+        <a href="{{ url_for('admin_contact_messages') }}" class="active">Contact Messages</a>
+        <a href="{{ url_for('properties') }}">View Properties</a>
+        <a href="{{ url_for('add_property') }}">Add Property</a>
+        <a href="{{ url_for('home') }}">View Website</a>
+        <a href="{{ url_for('admin_logout') }}">Logout</a>
+    </aside>
+
+    <main class="main">
+
+        <h1>Contact Messages</h1>
+        <p class="subtitle">
+            View and manage messages submitted through the Contact Us page.
+        </p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="table-container">
+
+            {% if contact_messages %}
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Subject</th>
+                        <th>Message</th>
+                        <th>Date Received</th>
+                        <th>Status</th>
+                        <th>Update Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for contact_message in contact_messages %}
+                    <tr>
+
+                        <td class="customer">
+                            <strong>{{ contact_message.name }}</strong><br>
+                            {{ contact_message.email }}<br>
+                            {{ contact_message.phone or 'No phone provided' }}
+                        </td>
+
+                        <td>
+                            <div class="subject">
+                                {{ contact_message.subject }}
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="message-content">{{ contact_message.message }}</div>
+                        </td>
+
+                        <td>
+                            {{ contact_message.created_at.strftime('%d %b %Y, %H:%M') if contact_message.created_at else 'N/A' }}
+                        </td>
+
+                        <td class="status {{ contact_message.status|lower }}">
+                            {{ contact_message.status }}
+                        </td>
+
+                        <td>
+                            <form method="POST"
+                                  action="{{ url_for('update_contact_message', message_id=contact_message.id) }}">
+
+                                <select name="status" required>
+                                    <option value="New" {% if contact_message.status == 'New' %}selected{% endif %}>New</option>
+                                    <option value="Read" {% if contact_message.status == 'Read' %}selected{% endif %}>Read</option>
+                                    <option value="Replied" {% if contact_message.status == 'Replied' %}selected{% endif %}>Replied</option>
+                                    <option value="Closed" {% if contact_message.status == 'Closed' %}selected{% endif %}>Closed</option>
+                                </select>
+
+                                <button type="submit">Update</button>
+                            </form>
+                        </td>
+
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            {% else %}
+
+            <div class="empty">
+                <h2>No contact messages yet</h2>
+                <p>Messages submitted through the website will appear here.</p>
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+</body>
+</html>

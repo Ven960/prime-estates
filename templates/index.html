@@ -1,0 +1,152 @@
+
+{% extends "base.html" %}
+
+{% block title %}Prime Estates | Discover Exceptional Properties{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+
+        <p class="hero-tag">THE ART OF EXCEPTIONAL LIVING</p>
+
+        <h1>
+            Find Your Place<br>
+            In The <span>World.</span>
+        </h1>
+
+        <p class="hero-description">
+            Discover extraordinary homes, exclusive residences
+            and exceptional properties across the United States.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/properties" class="btn-primary">Explore Properties</a>
+            <a href="/about" class="btn-outline">Discover Our Story</a>
+        </div>
+
+    </div>
+
+    <div class="hero-bottom">
+        <span>01 — EXCEPTIONAL HOMES</span>
+        <span>UNITED STATES</span>
+    </div>
+
+</section>
+
+
+<section class="search-section">
+
+    <div class="search-heading">
+        <p class="section-label">YOUR NEXT CHAPTER STARTS HERE</p>
+        <h2>Find Your <span>Perfect Property</span></h2>
+    </div>
+
+    <form class="property-search" action="/properties" method="GET">
+
+        <div class="search-field">
+            <label>Location</label>
+            <input type="text" name="location" placeholder="City, State or ZIP">
+        </div>
+
+        <div class="search-field">
+            <label>Property Type</label>
+            <select name="type">
+                <option value="">All Properties</option>
+                <option value="House">House</option>
+                <option value="Apartment">Apartment</option>
+                <option value="Condo">Condo</option>
+                <option value="Villa">Villa</option>
+            </select>
+        </div>
+
+        <div class="search-field">
+            <label>Looking For</label>
+            <select name="purpose">
+                <option value="Buy">Buy</option>
+                <option value="Rent">Rent</option>
+            </select>
+        </div>
+
+        <button type="submit" class="search-button">
+            Search Properties →
+        </button>
+
+    </form>
+
+</section>
+
+
+<section class="featured-section">
+
+    <div class="section-header">
+        <div>
+            <p class="section-label">CURATED FOR YOU</p>
+            <h2>Featured <span>Properties</span></h2>
+        </div>
+
+        <a href="/properties" class="view-all">View All Properties →</a>
+    </div>
+
+    <div class="property-grid">
+
+        <div class="property-card">
+            <div class="property-image image-one">
+                <span class="property-badge">FOR SALE</span>
+            </div>
+
+            <div class="property-info">
+                <p class="property-location">BEVERLY HILLS, CALIFORNIA</p>
+                <h3>Modern Luxury Residence</h3>
+                <h4>$2,850,000</h4>
+                <p class="property-details">5 Beds &nbsp; 4 Baths &nbsp; 4,200 Sq Ft</p>
+            </div>
+        </div>
+
+        <div class="property-card">
+            <div class="property-image image-two">
+                <span class="property-badge">FOR RENT</span>
+            </div>
+
+            <div class="property-info">
+                <p class="property-location">MANHATTAN, NEW YORK</p>
+                <h3>Luxury City Apartment</h3>
+                <h4>$8,500 / Month</h4>
+                <p class="property-details">3 Beds &nbsp; 2 Baths &nbsp; 1,850 Sq Ft</p>
+            </div>
+        </div>
+
+        <div class="property-card">
+            <div class="property-image image-three">
+                <span class="property-badge">FOR SALE</span>
+            </div>
+
+            <div class="property-info">
+                <p class="property-location">MIAMI, FLORIDA</p>
+                <h3>Contemporary Waterfront Villa</h3>
+                <h4>$3,450,000</h4>
+                <p class="property-details">6 Beds &nbsp; 5 Baths &nbsp; 5,100 Sq Ft</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="cta-section">
+
+    <p class="section-label">EXCEPTIONAL SERVICE. EXCEPTIONAL HOMES.</p>
+
+    <h2>Ready to Find Your<br><span>Dream Home?</span></h2>
+
+    <p>Let our property experts help you discover a place you'll love.</p>
+
+    <a href="/contact" class="btn-primary">Speak With Our Team →</a>
+
+</section>
+
+{% endblock %}

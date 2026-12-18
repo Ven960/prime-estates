@@ -1,0 +1,212 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Explore Properties | Prime Estates{% endblock %}
+
+{% block content %}
+<style>
+.properties-page {
+    background: #f7f6f2;
+    padding: 65px 6%;
+    min-height: 75vh;
+}
+.properties-heading {
+    text-align: center;
+    margin-bottom: 38px;
+}
+.properties-heading .eyebrow {
+    color: #b18a45;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: 700;
+}
+.properties-heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 48px);
+    color: #17251f;
+    margin: 12px 0;
+}
+.properties-heading p { color: #777; }
+.property-filters {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 13px;
+    margin: 30px 0 40px;
+    box-shadow: 0 5px 25px rgba(0,0,0,.05);
+}
+.property-filters input, .property-filters select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: white;
+}
+.property-filters button {
+    background: #b18a45;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.property-count { color: #777; margin-bottom: 20px; }
+.property-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+.property-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 25px rgba(0,0,0,.07);
+    transition: transform .25s, box-shadow .25s;
+}
+.property-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.12);
+}
+.property-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+}
+.property-card-content { padding: 21px; }
+.property-tag {
+    display: inline-block;
+    background: #f4eddf;
+    color: #96712f;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+.property-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #17251f;
+    margin: 13px 0 8px;
+}
+.property-location { color: #777; font-size: 14px; }
+.property-price {
+    color: #a47b34;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 17px 0;
+}
+.property-features {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+    color: #666;
+    font-size: 13px;
+}
+.details-button {
+    display: block;
+    text-align: center;
+    background: #17251f;
+    color: white;
+    text-decoration: none;
+    padding: 13px;
+    border-radius: 6px;
+    margin-top: 20px;
+    font-weight: 600;
+}
+.details-button:hover { background: #b18a45; }
+.empty-properties {
+    text-align: center;
+    padding: 60px 15px;
+    background: white;
+    border-radius: 12px;
+    color: #777;
+}
+@media(max-width: 900px) {
+    .property-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .property-filters { grid-template-columns: repeat(2, 1fr); }
+}
+@media(max-width: 600px) {
+    .property-grid, .property-filters { grid-template-columns: 1fr; }
+    .properties-page { padding: 40px 5%; }
+}
+</style>
+
+<section class="properties-page">
+    <div class="properties-heading">
+        <span class="eyebrow">FIND YOUR PERFECT PROPERTY</span>
+        <h1>Explore Our Properties</h1>
+        <p>Discover exceptional homes and investment opportunities.</p>
+    </div>
+
+    <form method="GET" action="{{ url_for('properties') }}" class="property-filters">
+        <input type="text" name="location" placeholder="Search location..."
+               value="{{ location }}">
+
+        <select name="type">
+            <option value="">All Property Types</option>
+            <option value="House" {% if selected_type == 'House' %}selected{% endif %}>House</option>
+            <option value="Villa" {% if selected_type == 'Villa' %}selected{% endif %}>Villa</option>
+            <option value="Apartment" {% if selected_type == 'Apartment' %}selected{% endif %}>Apartment</option>
+        </select>
+
+        <select name="purpose">
+            <option value="">Buy or Rent</option>
+            <option value="Buy" {% if selected_purpose == 'Buy' %}selected{% endif %}>Buy</option>
+            <option value="Rent" {% if selected_purpose == 'Rent' %}selected{% endif %}>Rent</option>
+        </select>
+
+        <button type="submit">Search Properties</button>
+    </form>
+
+    <p class="property-count">
+        Showing {{ properties|length }} propert{% if properties|length == 1 %}y{% else %}ies{% endif %}
+    </p>
+
+    {% if properties %}
+    <div class="property-grid">
+        {% for item in properties %}
+        <article class="property-card">
+            <img src="{{ item.image_url }}" alt="{{ item.title }}" loading="lazy">
+
+            <div class="property-card-content">
+                <span class="property-tag">{{ item.purpose }} · {{ item.property_type }}</span>
+
+                <h2>{{ item.title }}</h2>
+
+                <p class="property-location">
+                    &#128205; {{ item.location }}, {{ item.state }}
+                </p>
+
+                <p class="property-price">
+                    KSh {{ "{:,.0f}".format(item.price) }}
+                    {% if item.purpose == 'Rent' %}<small>/ month</small>{% endif %}
+                </p>
+
+                <div class="property-features">
+                    <span>{{ item.bedrooms }} Bedrooms</span>
+                    <span>{{ item.bathrooms }} Bathrooms</span>
+                    <span>{{ "{:,}".format(item.sqft or 0) }} Sq Ft</span>
+                </div>
+
+                <a class="details-button"
+                   href="{{ url_for('property_detail', property_id=item.id) }}">
+                    View Property Details
+                </a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-properties">
+        <h2>No properties found</h2>
+        <p>Try changing your search filters.</p>
+        <a href="{{ url_for('properties') }}">View all properties</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
