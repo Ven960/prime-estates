@@ -28,3 +28,10 @@ create_admin_backup.py
 
 # Claude local configuration
 .claude/
+
+# Private migration backups
+prime_estates_migration_backup.zip
+prime_estates_before_migration.db
+
+# Private PostgreSQL credentials
+prime_db_url.txt

@@ -1234,8 +1234,12 @@ def page_not_found(error):
 # 17. APPLICATION STARTUP
 # =========================================================
 
-# Initialize database when loaded by Gunicorn on Render.
-if __name__ != "__main__":
+# Initialize database when loaded by Gunicorn on Render,
+# unless a controlled migration is in progress.
+if (
+    __name__ != "__main__"
+    and os.getenv("SKIP_DB_INIT", "False").lower() != "true"
+):
     initialize_database()
 
 
@@ -1248,3 +1252,4 @@ if __name__ == "__main__":
         port=int(os.getenv("PORT", 5000)),
         debug=False
     )
+
