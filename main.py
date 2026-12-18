@@ -47,10 +47,27 @@ if not secret_key:
 
 app.config["SECRET_KEY"] = secret_key
 
-app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv(
+database_url = os.getenv(
     "DATABASE_URL",
     "sqlite:///prime_estates.db"
 )
+
+# Normalize PostgreSQL URLs for the installed psycopg2 driver.
+if database_url.startswith("postgres://"):
+    database_url = database_url.replace(
+        "postgres://",
+        "postgresql://",
+        1
+    )
+
+if database_url.startswith("postgresql://"):
+    database_url = database_url.replace(
+        "postgresql://",
+        "postgresql+psycopg2://",
+        1
+    )
+
+app.config["SQLALCHEMY_DATABASE_URI"] = database_url
 
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
@@ -1252,4 +1269,5 @@ if __name__ == "__main__":
         port=int(os.getenv("PORT", 5000)),
         debug=False
     )
+
 
